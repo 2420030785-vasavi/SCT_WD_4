@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meridian — Tasks</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-wordmark">
+      <div class="logo-dots">
+        <span style="background:#FF3CAC;"></span>
+        <span style="background:#FFB3E6;"></span>
+        <span style="background:#FFE600;"></span>
+        <span style="background:#C084FC;"></span>
+        <span style="background:#A855F7;"></span>
+      </div>
+      Meridian
+    </div>
+  </div>
+
+  <div style="padding: 8px 8px 4px;">
+    <div class="sidebar-section">Views</div>
+    <button class="nav-btn active" data-view="all">
+      <span class="nav-icon"><i class="fa-solid fa-layer-group"></i></span>
+      All Tasks
+      <span class="nav-count" id="cnt-all">0</span>
+    </button>
+    <button class="nav-btn" data-view="today">
+      <span class="nav-icon"><i class="fa-regular fa-sun"></i></span>
+      Today
+      <span class="nav-count" id="cnt-today">0</span>
+    </button>
+    <button class="nav-btn" data-view="upcoming">
+      <span class="nav-icon"><i class="fa-regular fa-calendar"></i></span>
+      Upcoming
+      <span class="nav-count" id="cnt-upcoming">0</span>
+    </button>
+    <button class="nav-btn" data-view="completed">
+      <span class="nav-icon"><i class="fa-regular fa-circle-check"></i></span>
+      Completed
+      <span class="nav-count" id="cnt-completed">0</span>
+    </button>
+  </div>
+
+  <div class="sidebar-section">Lists</div>
+  <div class="sidebar-lists" id="listNav"></div>
+
+  <div class="sidebar-footer">
+    <button id="openNewList">
+      <i class="fa-solid fa-plus" style="font-size:11px;"></i>
+      New list
+    </button>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<div id="main">
+
+  <!-- TOPBAR -->
+  <header id="topbar">
+    <button id="hamburger" aria-label="Open menu">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+    <div id="topbarTitle">To Do List</div>
+    <div class="topbar-actions">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="active">Active</button>
+      <button class="filter-btn" data-filter="done">Done</button>
+      <button id="sortBtn">
+        <i class="fa-solid fa-arrow-up-wide-short" style="font-size:11px;"></i>
+        <span id="sortLabel">Date</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- STATS -->
+  <div class="stats-bar">
+    <div class="stat-card" id="stat-total">
+      <span class="stat-num">0</span>
+      <span class="stat-lbl">Total</span>
+    </div>
+    <div class="stat-card" id="stat-done">
+      <span class="stat-num">0</span>
+      <span class="stat-lbl">Done</span>
+    </div>
+    <div class="stat-card" id="stat-pct">
+      <span class="stat-num">0%</span>
+      <span class="stat-lbl">Complete</span>
+    </div>
+  </div>
+
+  <!-- ADD TASK -->
+  <div class="add-section">
+    <div class="add-box">
+      <div class="add-row">
+        <i class="fa-solid fa-plus" style="color:var(--text3); font-size:12px; flex-shrink:0;"></i>
+        <input id="taskInput" type="text" placeholder="Add a task…" autocomplete="off">
+        <button id="addSubmit">Add</button>
+      </div>
+      <div id="addMeta">
+        <input id="taskDate" type="datetime-local">
+        <select id="taskPri">
+          <option value="none">No priority</option>
+          <option value="low">Low</option>
+          <option value="medium">Medium</option>
+          <option value="high">High</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- TASK LIST -->
+  <div class="list-container">
+    <div id="taskList" role="list"></div>
+  </div>
+</div>
+
+<!-- EDIT MODAL -->
+<div id="editBackdrop" class="modal-backdrop">
+  <div class="modal" role="dialog" aria-labelledby="editModalTitle">
+    <div class="modal-header">
+      <span class="modal-title" id="editModalTitle">Edit Task</span>
+      <button class="modal-close" id="editClose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="field-group">
+        <label class="field-label" for="eTitle">Title</label>
+        <input id="eTitle" class="field-input" type="text" placeholder="Task title">
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="eDesc">Notes</label>
+        <textarea id="eDesc" class="field-input" placeholder="Add notes…"></textarea>
+      </div>
+      <div class="field-row">
+        <div class="field-group">
+          <label class="field-label" for="eDate">Due date</label>
+          <input id="eDate" class="field-input" type="datetime-local">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="ePri">Priority</label>
+          <select id="ePri" class="field-input">
+            <option value="none">None</option>
+            <option value="low">Low</option>
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+          </select>
+        </div>
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="eList">List</label>
+        <select id="eList" class="field-input">
+          <option value="">No list</option>
+        </select>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-ghost" id="editCancel">Cancel</button>
+      <button class="btn-primary" id="editSave">Save changes</button>
+    </div>
+  </div>
+</div>
+
+<!-- NEW LIST MODAL -->
+<div id="newListBackdrop" class="modal-backdrop">
+  <div class="modal" role="dialog" aria-labelledby="newListTitle">
+    <div class="modal-header">
+      <span class="modal-title" id="newListTitle">New List</span>
+      <button class="modal-close" id="newListClose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="field-group">
+        <label class="field-label" for="nlName">List name</label>
+        <input id="nlName" class="field-input" type="text" placeholder="e.g. Work, Personal…">
+      </div>
+      <div class="field-group">
+        <label class="field-label">Color</label>
+        <div id="colorPicker"></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-ghost" id="nlCancel">Cancel</button>
+      <button class="btn-primary" id="nlSave">Create list</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
